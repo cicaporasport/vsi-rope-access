@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PT. Visual Solutions Indonesia | Rope Access Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-dark: #071526;
+      --accent: #FF6B35;
+      --accent-dark: #E85A2A;
+      --light: #F7F8FA;
+      --gray: #64748B;
+      --text: #1E293B;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; color: var(--text); background: #fff; line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(11, 31, 58, 0.92); backdrop-filter: blur(12px);
+      padding: 1.1rem 6%; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .logo { font-size: 1.5rem; font-weight: 800; color: white; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a { color: #e2e8f0; font-weight: 500; font-size: 0.95rem; transition: 0.3s; }
+    .nav-links a:hover { color: var(--accent); }
+    .cta-nav {
+      background: var(--accent); color: white !important; padding: 0.6rem 1.4rem;
+      border-radius: 8px; font-weight: 600; transition: 0.3s;
+    }
+    .cta-nav:hover { background: var(--accent-dark); }
+    .menu-toggle { display: none; color: white; font-size: 1.6rem; cursor: pointer; }
+
+    /* Hero */
+   .hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(11,31,58,0.75), rgba(11,31,58,0.55)),
+              url('images/hero.jpg') center/cover no-repeat;
+  color: white;
+  padding: 0 6%;
+  position: relative;
+}
+    .hero h1 { font-size: 4.2rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.2rem; letter-spacing: -1px; }
+    .hero p { font-size: 1.2rem; opacity: 0.95; margin-bottom: 2.5rem; max-width: 560px; }
+    .hero-buttons { display: flex; gap: 1rem; }
+    .btn-primary {
+      background: var(--accent); color: white; padding: 1rem 2.2rem; border-radius: 8px;
+      font-weight: 600; transition: 0.3s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.4);
+      padding: 1rem 2.2rem; border-radius: 8px; font-weight: 600; transition: 0.3s;
+    }
+    .btn-outline:hover { background: white; color: var(--navy); }
+
+    /* Sections */
+    section { padding: 6rem 6%; }
+    .section-title { font-size: 2.6rem; font-weight: 800; color: var(--navy); margin-bottom: 1rem; letter-spacing: -0.5px; }
+    .section-subtitle { color: var(--gray); font-size: 1.1rem; max-width: 600px; margin-bottom: 3.5rem; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about img { border-radius: 16px; height: 480px; object-fit: cover; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    .about h2 { margin-bottom: 1.5rem; }
+
+    /* Stats */
+    .stats { background: var(--navy); color: white; padding: 4rem 6%; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+    .stat-number { font-size: 3rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.95rem; opacity: 0.9; margin-top: 0.3rem; }
+
+    /* Services */
+    .services { background: var(--light); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.8rem; }
+    .service-card {
+      background: white; padding: 2.2rem; border-radius: 16px; border: 1px solid #e2e8f0;
+      transition: 0.4s; position: relative; overflow: hidden;
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: transparent; }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+      background: var(--accent); transform: scaleY(0); transition: 0.4s;
+    }
+    .service-card:hover::before { transform: scaleY(1); }
+    .service-card h3 { color: var(--navy); margin-bottom: 0.8rem; font-size: 1.35rem; }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .gallery-item { border-radius: 12px; overflow: hidden; height: 300px; position: relative; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+    .gallery-item:hover img { transform: scale(1.1); }
+    .gallery-item::after {
+      content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,31,58,0.5), transparent);
+      opacity: 0; transition: 0.4s;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* Safety */
+    .safety { background: linear-gradient(135deg, var(--navy), #0f2a4d); color: white; }
+    .safety .section-title { color: white; }
+    .certs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2rem; }
+    .cert-box { background: rgba(255,255,255,0.05); padding: 1.8rem; border-radius: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+    .cert-box h4 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1.2rem; }
+
+    /* Contact */
+    .contact { background: var(--light); text-align: center; }
+    .contact-info { display: flex; justify-content: center; gap: 4rem; margin: 3rem 0; flex-wrap: wrap; }
+    .contact-item h4 { color: var(--navy); margin-bottom: 0.4rem; }
+
+    footer { background: var(--navy-dark); color: #94a3b8; text-align: center; padding: 2.5rem; font-size: 0.9rem; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero h1 { font-size: 3.2rem; }
+      .about, .stats-grid, .certs { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 5%; }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--navy);
+        flex-direction: column; padding: 1.5rem; gap: 1.2rem; }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+      .hero { padding: 0 5%; text-align: center; }
+      .hero h1 { font-size: 2.6rem; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .about, .stats-grid, .certs, .gallery-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 5%; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">
+  <img src="images/logo.png" alt="PT. Visual Solutions Indonesia" style="height: 58px;">
+</div>
+    <ul class="nav-links">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#services">Layanan</a></li>
+      <li><a href="#gallery">Proyek</a></li>
+      <li><a href="#safety">Keamanan</a></li>
+      <li><a href="#contact" class="cta-nav">Hubungi Kami</a></li>
+    </ul>
+    <div class="menu-toggle">☰</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">ROPE ACCESS SPECIALIST</div>
+      <h1>Solusi Akses Tali<br>Profesional & Aman</h1>
+      <p>PT. Visual Solutions Indonesia menyediakan layanan rope access berkualitas tinggi untuk inspeksi, maintenance, dan pekerjaan di ketinggian di seluruh Indonesia.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Minta Penawaran</a>
+        <a href="#services" class="btn-outline">Lihat Layanan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about">
+      <div>
+        <h2 class="section-title">Tentang Kami</h2>
+        <p style="margin-bottom: 1.2rem; color: var(--gray);">PT. Visual Solutions Indonesia adalah perusahaan spesialis rope access yang berkomitmen memberikan solusi akses di ketinggian yang aman, efisien, dan berkualitas.</p>
+        <p style="margin-bottom: 1.2rem; color: var(--gray);">Kami memiliki tim teknisi bersertifikat IRATA dan TKPK yang berpengalaman menangani berbagai proyek industri, gedung tinggi, jembatan, tangki, dan struktur kompleks.</p>
+        <p style="color: var(--gray);">Keamanan, ketepatan, dan profesionalisme adalah fondasi setiap pekerjaan yang kami lakukan.</p>
+      </div>
+      <!-- Ganti foto about di sini -->
+      <img src="images/photo-bg.jpg" alt="Rope Access Team">
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Safety First</div>
+      </div>
+      <div>
+        <div class="stat-number">IRATA</div>
+        <div class="stat-label">Certified Team</div>
+      </div>
+      <div>
+        <div class="stat-number">2 Tali</div>
+        <div class="stat-label">Sistem Redundansi</div>
+      </div>
+      <div>
+        <div class="stat-number">Nasional</div>
+        <div class="stat-label">Cakupan Proyek</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <h2 class="section-title">Layanan Kami</h2>
+    <p class="section-subtitle">Solusi lengkap rope access untuk berbagai kebutuhan industri dan bangunan tinggi.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Inspeksi & NDT</h3>
+        <p>Visual inspection, UT, MT, PT, dan coating inspection pada struktur tinggi dan fasilitas industri.</p>
+      </div>
+      <div class="service-card">
+        <h3>Maintenance & Repair</h3>
+        <p>Perbaikan, pengelasan, dan perawatan struktur di lokasi yang sulit dijangkau.</p>
+      </div>
+      <div class="service-card">
+        <h3>Cleaning Fasade</h3>
+        <p>Pembersihan kaca dan fasade gedung tinggi dengan hasil rapi dan aman.</p>
+      </div>
+      <div class="service-card">
+        <h3>Painting & Coating</h3>
+        <p>Aplikasi cat, blasting, dan coating pada struktur baja maupun beton.</p>
+      </div>
+      <div class="service-card">
+        <h3>Installation</h3>
+        <p>Pemasangan berbagai komponen dan sistem di ketinggian.</p>
+      </div>
+      <div class="service-card">
+        <h3>Standby Rescue</h3>
+        <p>Tim rescue profesional yang siap mendukung proyek konstruksi dan maintenance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2 class="section-title">Galeri Proyek</h2>
+    <p class="section-subtitle">Beberapa dokumentasi pekerjaan yang telah kami tangani.</p>
+    <div class="gallery-grid">
+      <!-- Ganti foto galeri di sini -->
+      <div class="gallery-item"><img src="images/porto-1.jpg" alt="Proyek 1"></div>
+      <div class="gallery-item"><img src="images/porto-2.jpg" alt="Proyek 2"></div>
+      <div class="gallery-item"><img src="images/porto-3.jpg" alt="Proyek 3"></div>
+      <div class="gallery-item"><img src="images/porto-4.jpg" alt="Proyek 4"></div>
+      <div class="gallery-item"><img src="images/porto-5.jpg" alt="Proyek 5"></div>
+      <div class="gallery-item"><img src="images/porto-6.jpg" alt="Proyek 6"></div>
+      <div class="gallery-item"><img src="images/porto-7.jpg" alt="Proyek 6"></div>
+      <div class="gallery-item"><img src="images/porto-8.jpg" alt="Proyek 6"></div>
+      <div class="gallery-item"><img src="images/porto-9.jpg" alt="Proyek 6"></div>
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section class="safety" id="safety">
+    <h2 class="section-title">Keamanan & Sertifikasi</h2>
+    <p style="max-width: 700px; opacity: 0.9; margin-bottom: 2rem;">Keselamatan adalah prioritas utama kami. Setiap pekerjaan dilakukan dengan sistem dua tali dan rescue plan yang jelas.</p>
+    <div class="certs">
+      <div class="cert-box"><h4>IRATA</h4><p>Level 1, 2 & 3</p></div>
+      <div class="cert-box"><h4>TKPK</h4><p>Kemnaker Certified</p></div>
+      <div class="cert-box"><h4>Sistem 2 Tali</h4><p>Full Redundancy</p></div>
+      <div class="cert-box"><h4>Rescue Plan</h4><p>Setiap Proyek</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2 class="section-title">Hubungi Kami</h2>
+    <p class="section-subtitle" style="margin: 0 auto;">Siap membantu kebutuhan rope access Anda. Konsultasi dan penawaran gratis.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <h4>WhatsApp</h4>
+        <p>+62 812 3827 3848</p>
+      </div>
+      <div class="contact-item">
+        <h4>Email</h4>
+        <p>visualsolutionsindonesia@gmail.com</p>
+      </div>
+      <div class="contact-item">
+        <h4>Lokasi</h4>
+        <p>Jakarta, Indonesia</p>
+      </div>
+    </div>
+    <a href="https://wa.me/6282120109849" class="btn-primary" target="_blank">Chat via WhatsApp</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 PT. Visual Solutions Indonesia. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        document.querySelector('.nav-links').classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
